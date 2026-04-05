@@ -1,0 +1,28 @@
+{
+  "name": "ai-code-review-copilot",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build:web": "cd frontend && npm install && npm run build",
+    "install:all": "npm install --workspaces",
+    "dev": "npm-run-all --parallel dev:backend dev:frontend",
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "build": "npm run build --workspaces",
+    "start": "npm --workspace backend run start"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "netlify-cli": "^24.9.0",
+    "npm-run-all": "^4.1.5"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.101.1",
+    "adm-zip": "^0.5.17",
+    "fs-extra": "^11.3.4"
+  }
+}
